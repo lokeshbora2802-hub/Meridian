@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Meridian — Global Market Intelligence",
+    "locale": "en",
+    "output": "meridian-portfolio-infographic.html",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "frontend": { "label": "Browser experience" },
+        "backend": { "label": "Application logic" },
+        "database": { "label": "Resilient local cache" },
+        "cloud": { "label": "Hosted delivery" },
+        "security": { "label": "Protected configuration" },
+        "external": { "label": "External data provider" }
+      }
+    },
+    "viewBox": [1320, 700],
+    "views": [
+      {
+        "id": "product-journey",
+        "label": "Journey",
+        "focus": ["portfolio-viewer", "sites-runtime", "dashboard-shell", "market-globe", "market-workbench", "model-lab"],
+        "note": "From first visit to market selection, comparison charts, and plain-language model results."
+      },
+      {
+        "id": "live-data",
+        "label": "Live data",
+        "focus": ["dashboard-shell", "market-api", "alpaca-data", "gdelt-news", "browser-cache", "server-secrets"],
+        "note": "Provider data reaches the browser through protected server routes, polling, and cache fallbacks."
+      },
+      {
+        "id": "quant-pipeline",
+        "label": "Models",
+        "focus": ["dashboard-shell", "market-api", "alpaca-data", "analysis-engine", "model-lab"],
+        "note": "Aligned daily bars feed OLS, ARIMA, VAR, and GARCH calculations performed in the browser."
+      },
+      {
+        "id": "code-map",
+        "label": "Code map",
+        "focus": ["sites-runtime", "dashboard-shell", "market-globe", "market-workbench", "model-lab", "analysis-engine", "market-api"],
+        "note": "The primary deployment, UI, visualization, analysis, and server files behind Meridian."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "portfolio-viewer",
+      "type": "external",
+      "label": "Portfolio visitor",
+      "sublabel": "Web · iOS · Android",
+      "pos": [20, 322],
+      "size": [145, 72]
+    },
+    {
+      "id": "sites-runtime",
+      "type": "cloud",
+      "label": "OpenAI Sites",
+      "sublabel": "Vinext deployment runtime",
+      "tag": "Responsive delivery",
+      "pos": [195, 322],
+      "size": [165, 72]
+    },
+    {
+      "id": "dashboard-shell",
+      "type": "frontend",
+      "label": "Meridian dashboard",
+      "sublabel": "React client and shared state",
+      "tag": "app/page.tsx",
+      "pos": [390, 322],
+      "size": [175, 72]
+    },
+    {
+      "id": "market-globe",
+      "type": "frontend",
+      "label": "World market globe",
+      "sublabel": "amCharts 5 · drag and swipe",
+      "tag": "Country ETF proxies",
+      "pos": [630, 55],
+      "size": [190, 78]
+    },
+    {
+      "id": "market-workbench",
+      "type": "frontend",
+      "label": "Market workbench",
+      "sublabel": "Heatmap · live quotes · dual charts",
+      "tag": "Recharts",
+      "pos": [630, 210],
+      "size": [190, 78]
+    },
+    {
+      "id": "model-lab",
+      "type": "frontend",
+      "label": "Model Lab",
+      "sublabel": "Forecasts and plain-language risk",
+      "tag": "Explainable output",
+      "pos": [630, 390],
+      "size": [190, 78]
+    },
+    {
+      "id": "browser-cache",
+      "type": "database",
+      "label": "Browser cache",
+      "sublabel": "localStorage TTL fallback",
+      "tag": "Continuity",
+      "pos": [630, 565],
+      "size": [190, 72]
+    },
+    {
+      "id": "market-api",
+      "type": "backend",
+      "label": "Market data gateway",
+      "sublabel": "/api/market-data",
+      "tag": "Snapshots · history · clock",
+      "pos": [880, 220],
+      "size": [185, 82]
+    },
+    {
+      "id": "analysis-engine",
+      "type": "backend",
+      "label": "In-browser quant engine",
+      "sublabel": "OLS · ARIMA · VAR · GARCH",
+      "tag": "No data leaves the browser",
+      "pos": [872.5, 386],
+      "size": [200, 86]
+    },
+    {
+      "id": "server-secrets",
+      "type": "security",
+      "label": "Server-only credentials",
+      "sublabel": "Alpaca key ID and secret",
+      "tag": "Environment variables",
+      "pos": [880, 65],
+      "size": [185, 72]
+    },
+    {
+      "id": "alpaca-data",
+      "type": "external",
+      "label": "Alpaca Market Data",
+      "sublabel": "IEX data · bars · clock",
+      "tag": "Primary price provider",
+      "pos": [1125, 190],
+      "size": [170, 82]
+    },
+    {
+      "id": "gdelt-news",
+      "type": "external",
+      "label": "GDELT News API",
+      "sublabel": "Market-related coverage search",
+      "tag": "Secondary context",
+      "pos": [1125, 560],
+      "size": [170, 78]
+    }
+  ],
+  "connections": [
+    {
+      "id": "visit-site",
+      "from": "portfolio-viewer",
+      "to": "sites-runtime",
+      "label": "HTTPS",
+      "variant": "emphasis",
+      "route": "auto"
+    },
+    {
+      "id": "serve-dashboard",
+      "from": "sites-runtime",
+      "to": "dashboard-shell",
+      "label": "serves app",
+      "variant": "emphasis",
+      "route": "auto",
+      "labelAt": [375, 408]
+    },
+    {
+      "id": "choose-market",
+      "from": "dashboard-shell",
+      "to": "market-globe",
+      "route": "auto"
+    },
+    {
+      "id": "explore-stocks",
+      "from": "dashboard-shell",
+      "to": "market-workbench",
+      "route": "auto"
+    },
+    {
+      "id": "open-models",
+      "from": "dashboard-shell",
+      "to": "model-lab",
+      "route": "auto"
+    },
+    {
+      "id": "cache-market-data",
+      "from": "dashboard-shell",
+      "to": "browser-cache",
+      "variant": "dashed",
+      "route": "auto"
+    },
+    {
+      "id": "poll-gateway",
+      "from": "dashboard-shell",
+      "to": "market-api",
+      "label": "poll + history",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "orthogonal-h",
+      "via": [[600, 358], [600, 315], [845, 315], [845, 261]],
+      "labelAt": [735, 305]
+    },
+    {
+      "id": "protect-provider",
+      "from": "server-secrets",
+      "to": "market-api",
+      "label": "server environment",
+      "variant": "security",
+      "route": "auto",
+      "labelAt": [1025, 176]
+    },
+    {
+      "id": "request-prices",
+      "from": "market-api",
+      "to": "alpaca-data",
+      "label": "IEX REST",
+      "variant": "emphasis",
+      "route": "auto",
+      "labelAt": [1095, 180]
+    },
+    {
+      "id": "request-news",
+      "from": "dashboard-shell",
+      "to": "gdelt-news",
+      "label": "topic search",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "orthogonal-h",
+      "via": [[600, 358], [600, 525], [1095, 525], [1095, 599]],
+      "labelAt": [970, 515]
+    },
+    {
+      "id": "feed-analysis",
+      "from": "market-api",
+      "to": "analysis-engine",
+      "label": "aligned daily bars",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [1040, 345]
+    },
+    {
+      "id": "explain-results",
+      "from": "analysis-engine",
+      "to": "model-lab",
+      "label": "forecast · beta · volatility",
+      "variant": "emphasis",
+      "fromSide": "left",
+      "toSide": "right",
+      "route": "straight",
+      "labelAt": [846, 490]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Product story",
+      "items": [
+        "Rotate the globe to choose a global market proxy",
+        "Pick a stock from the industry heatmap",
+        "Compare both series and read model results in plain language"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Live-data resilience",
+      "items": [
+        "US quotes refresh every 5 seconds; global proxies every 15 seconds",
+        "API credentials remain on the server",
+        "TTL caches preserve the latest successful data during interruptions"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Codebase map",
+      "items": [
+        "app/page.tsx orchestrates the user experience",
+        "app/api/market-data/route.ts isolates provider access",
+        "lib/analysis.ts calculates OLS, ARIMA, VAR, and GARCH outputs"
+      ]
+    }
+  ]
+}
